@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+.text-myblue{
+    color:rgb(95 111 255)
+}
+
+.bg-myblue{
+    background-color: rgb(95 111 255);
+}
