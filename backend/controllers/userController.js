@@ -45,7 +45,6 @@ export async function getUserData(req,res){
   try{
     const {id}=req.user;
     const user=await userModel.findById(id).select("-password");
-    console.log(user);
     return res.json({success:true,user});
   }catch(err){
     console.log(err.message);

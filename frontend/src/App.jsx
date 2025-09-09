@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom"
+import { Navigate, Route, Routes } from "react-router-dom"
 import Login from "./pages/Login"
 import Dashboard from "./pages/Dashboard/Dashboard"
 import MainLayout from "./components/MainLayout"
@@ -15,7 +15,8 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route element={<MainLayout />}>
-          <Route path="/" element={<Dashboard />} />
+        <Route index element={<Navigate to="/dashboard" />}/>
+          <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/income" element={<Income />} />
           <Route path="/expense" element={<Expense />} />
         </Route>
