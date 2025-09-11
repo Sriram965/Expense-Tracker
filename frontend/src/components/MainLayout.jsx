@@ -1,7 +1,7 @@
 import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import Header from "./Header";
-import Navbar from "./navbar";
+import Navbar from "./Navbar";
 import { UserContextProvider } from "../context/userContext.jsx";
 
 export default function MainLayout() {
@@ -15,7 +15,7 @@ export default function MainLayout() {
               <div className="w-[250px] bg-white h-screen">
                 <Navbar />
               </div>
-              <div className="flex-1 bg-white shadow-md">
+              <div className="flex-1 bg-white shadow-md p-6">
                 <Outlet />
               </div>
             </div>

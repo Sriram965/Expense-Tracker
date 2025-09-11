@@ -25,7 +25,7 @@ export const UserContextProvider=({children})=>{
     
     useEffect(()=>{
         getUserData();
-    },[])
+    },[user])
 
     return (<UserContext.Provider value={{user,setUser}}>
         {!user ? <p>user data is loading....</p> : children}

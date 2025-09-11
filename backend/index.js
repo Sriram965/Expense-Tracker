@@ -5,6 +5,7 @@ import { connectDB } from "./config/mongoDb.js";
 import { userRouter } from "./Routes/userRoute.js";
 import { incomeRouter } from "./Routes/incomeRoute.js";
 import { expenseRouter } from "./Routes/expenseRoute.js";
+import { dashboardRouter } from "./Routes/dashBoardRoute.js";
 
 
 
@@ -22,9 +23,8 @@ connectDB();
 //api's for routers
 app.use("/api/user",userRouter);
 app.use("/api/income",incomeRouter);
-app.use("/api/expense",expenseRouter)
-
-
+app.use("/api/expense",expenseRouter);
+app.use("/api/dashboard",dashboardRouter);
 
 
 app.get("/",(req,res)=>{

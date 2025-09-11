@@ -16,4 +16,7 @@ export const apiPaths = {
     all: "api/expense/all-expenses",
     delete: (id) => `api/expense/delete/${id}`,
   },
+  dashboard:{
+    all:"api/dashboard/get-data"
+  }
 };
