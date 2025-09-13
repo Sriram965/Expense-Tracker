@@ -1,13 +1,16 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import Header from "./Header";
 import Navbar from "./Navbar";
 import { UserContextProvider } from "../context/userContext.jsx";
+import { AuthContext } from "../context/AuthContext.jsx";
 
 export default function MainLayout() {
+  const {token}=useContext(AuthContext);
+
   return (
     <div>
-      {localStorage.getItem("token") ? (
+      {token ? (
         <UserContextProvider>
           <div className="mx-10 my-2 bg-gray-50">
             <Header />

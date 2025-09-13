@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import moment from "moment";
+import ShowTransactions from "../ShowTransactions";
 
 export default function RecentIncomes({ incomes }) {
   return (
@@ -12,24 +13,7 @@ export default function RecentIncomes({ incomes }) {
         </NavLink>
       </div>
       <div className="mt-6">
-        {incomes.slice(0,5).map((income, index) => {
-            const formattedDate=moment(income.date).format("DD MMM YYYY")
-          return (
-            <div
-              key={index}
-              className="flex gap-2 items-center rounded-xl border border-stone-300 mb-4 px-4 py-2"
-            >
-              <div className="w-12 h-12  text-2xl bg-gray-100 text-center p-2">{income.icon || "🗂️"}</div>
-              <div className="flex-1 flex justify-between items-center ">
-                <div>
-                  <p>{income.source}</p>
-                  <p>{formattedDate}</p>
-                </div>
-                <p className={`bg-green-100 px-2 py-1 rounded-lg`}>{income.source?"+":"-"}{income.amount}/- {income.source?"📈":"📉"}</p>
-              </div>
-            </div>
-          );
-        })}
+        <ShowTransactions transactions={incomes} />
       </div>
     </div>
   );

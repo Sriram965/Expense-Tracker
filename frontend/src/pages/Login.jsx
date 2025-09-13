@@ -4,6 +4,7 @@ import validator from "validator"
 import { axiosInstance } from "../utils/axiosInstance";
 import { apiPaths } from "../utils/apiPaths";
 import {useNavigate} from "react-router-dom"
+import { AuthContext } from "../context/AuthContext";
 
 const Login = () => {
   const [logged,setLogged]=useState(true);
@@ -12,6 +13,7 @@ const Login = () => {
   const [password,setPassword]=useState("");
 
   const navigate=useNavigate();
+  const {setToken}=useContext(AuthContext);
 
 
   async function handleSubmit(e){
@@ -26,6 +28,7 @@ const Login = () => {
           if(data.success){
             toast.success(data.message);
             localStorage.setItem("token",data.token);
+            setToken(data.token);
             navigate("/");
           }else{
             toast.error(data.message);

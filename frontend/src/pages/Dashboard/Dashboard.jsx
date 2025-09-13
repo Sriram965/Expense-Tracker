@@ -7,17 +7,24 @@ import SummaryCards from './SummaryCards';
 import RecentTransactions from './RecentTransactions';
 import RecentIncomes from './RecentIncomes';
 import RecentExpenses from './RecentExpenses';
+import { AuthContext } from '../../context/AuthContext';
 
 const Dashboard = () => {
 
   const [dashboardData,setDashboardData]=useState(null);
   const {user}=useContext(UserContext);
+  const {token}=useContext(AuthContext);
+ 
 
   async function getDashboardData(){
     try{
-        const {data} =await axiosInstance.get(apiPaths.dashboard.all);
+        const {data} =await axiosInstance.get(apiPaths.dashboard.all,{
+            headers:{
+              Authorization:`Bearer ${token}`
+            }
+          });
         if(data.success){
-            setDashboardData(data);
+          setDashboardData(data);
         }else{
           toast.error(data.message);
         }
@@ -27,10 +34,10 @@ const Dashboard = () => {
   }
 
   useEffect(()=>{
-    getDashboardData();
-  },[user])
+    if(token)getDashboardData();
+  },[token])
 
-  if(!dashboardData) return <p>dashboard Data is loading..</p>
+  if(!dashboardData) return <p>Dashboard Data is loading..</p>
 
   return (
     <div className=''>
