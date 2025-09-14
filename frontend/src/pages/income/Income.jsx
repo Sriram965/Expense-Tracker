@@ -34,6 +34,14 @@ function Income() {
 
   return (
     <div>
+      <div className="flex justify-between mb-6 p-4 shadow-xl rounded-lg">
+        <div>
+           <p className="text-xl text-gray-800  font-large">Income Overview</p>
+           <p className="text-base text-gray-400 mt-2">Track your earning over time and analyze your income trends</p>
+        </div>
+        
+        <button className="rounded-xl font-mono text-violet-900 bg-violet-100 px-4 py-2 cursor-pointer">Add Income</button>
+      </div>
       <div>
         <AllIncomes incomes={incomes} />
       </div>

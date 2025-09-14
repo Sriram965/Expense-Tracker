@@ -2,7 +2,7 @@ import mongoose from "mongoose";
 import { userModel } from "../models/userModel.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken"
-
+import {v2 as cloudinary} from "cloudinary";
 
 //api for registering of user
 export async function registerUser(req,res){
@@ -46,6 +46,25 @@ export async function getUserData(req,res){
     const {id}=req.user;
     const user=await userModel.findById(id).select("-password");
     return res.json({success:true,user});
+  }catch(err){
+    console.log(err.message);
+    return res.json({success:false,message:err.message})
+  }
+}
+
+//api for uploading profil ephoto
+export async function uploadUserProfile(req,res){
+  try{
+      const {id}=req.user;
+      let imageURL;
+      if(req.file){
+         const imageUpload=await cloudinary.uploader.upload(req.file.path,{resource_type:"image"});
+         imageURL=imageUpload.secure_url;
+      }else{
+        return res.json({success:false,message:"Upload photo!"})
+      };
+      await userModel.findByIdAndUpdate(id,{image:imageURL})
+      return res.json({success:true,message:"Uploaded photo successfully!"})
   }catch(err){
     console.log(err.message);
     return res.json({success:false,message:err.message})

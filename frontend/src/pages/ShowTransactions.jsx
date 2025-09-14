@@ -11,7 +11,7 @@ export default function ShowTransactions({transactions}) {
             key={index}
             className="flex gap-2 items-center rounded-xl border border-stone-300 mb-4 px-4 py-2"
           >
-            <div className="w-12 h-12  text-2xl bg-gray-100 text-center p-2">
+            <div className="w-12 h-12  text-2xl bg-gray-100 text-center rounded-full p-2">
               {transaction.icon || "🗂️"}
             </div>
             <div className="flex-1 flex justify-between items-center ">

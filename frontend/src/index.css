@@ -3,6 +3,9 @@
 .text-myblue{
     color:rgb(95 111 255)
 }
+body {
+  background: #e8eafc ;
+}
 
 .bg-myblue{
     background-color: rgb(95 111 255);

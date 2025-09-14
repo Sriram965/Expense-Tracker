@@ -5,6 +5,7 @@ export const apiPaths = {
     register: "api/user/register",
     login: "api/user/login",
     getProfile: "api/user/get-profile",
+    uploadImage:"api/user/upload-photo"
   },
   income: {
     add: "api/income/add-income",

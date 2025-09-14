@@ -12,13 +12,13 @@ export default function MainLayout() {
     <div>
       {token ? (
         <UserContextProvider>
-          <div className="mx-10 my-2 bg-gray-50">
+          <div className="mx-10 my-4 ">
             <Header />
-            <div className="flex gap-4 p-2">
-              <div className="w-[250px] bg-white h-screen">
+            <div className="flex gap-4 p-2 relative">
+              <div className="w-[250px] bg-white h-screen sticky top-0 rounded-3xl">
                 <Navbar />
               </div>
-              <div className="flex-1 bg-white shadow-md p-6">
+              <div className="flex-1  bg-white shadow-md p-6 rounded-3xl">
                 <Outlet />
               </div>
             </div>

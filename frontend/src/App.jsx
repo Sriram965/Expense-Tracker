@@ -6,11 +6,13 @@ import Income from "./pages/income/Income";
 import Expense from "./pages/expense/Expense";
 import { ToastContainer } from "react-toastify";
 import { AuthProvider } from "./context/AuthContext";
+import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
     <>
       <ToastContainer />
+      <ScrollToTop />
       <AuthProvider>
         <Routes>
           <Route element={<MainLayout />}>

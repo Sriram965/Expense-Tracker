@@ -6,6 +6,7 @@ import { userRouter } from "./Routes/userRoute.js";
 import { incomeRouter } from "./Routes/incomeRoute.js";
 import { expenseRouter } from "./Routes/expenseRoute.js";
 import { dashboardRouter } from "./Routes/dashBoardRoute.js";
+import { connectCloudinary } from "./config/cloudinary.js";
 
 
 
@@ -19,6 +20,7 @@ app.use(cors())
 
 //configs
 connectDB();
+connectCloudinary();
 
 //api's for routers
 app.use("/api/user",userRouter);

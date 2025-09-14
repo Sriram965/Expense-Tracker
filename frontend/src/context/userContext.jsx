@@ -37,7 +37,7 @@ export const UserContextProvider=({children})=>{
         getUserData2();
     },[token])
 
-    return (<UserContext.Provider value={{user,setUser}}>
+    return (<UserContext.Provider value={{user,setUser,getUserData}}>
         {!user ? <p>user data is loading....</p> : children}
     </UserContext.Provider>)
 }
